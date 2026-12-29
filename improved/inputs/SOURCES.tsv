@@ -1,0 +1,4 @@
+file	public address	date	sha256	note
+paper.pdf	https://arxiv.org/pdf/2512.24968v4	2026-12-25	4fa5c281d04f84d3f27b3aaa700078503ed4e35ff100303018e608582c830940	the paper, version 4; read at run time for Table WA.5 (not in the repository)
+visits.csv	SimilarWeb "Website Traffic Visits" through Dewey Data, https://doi.org/10.82551/PRDY-D115	not obtained		licensed vendor data; not in reach
+robots.csv	HTTP Archive robots.txt by crawl, https://httparchive.org/ (BigQuery)	not obtained		public in principle; not built here by instruction

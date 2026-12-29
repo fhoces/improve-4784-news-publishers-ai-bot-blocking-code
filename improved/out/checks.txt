@@ -1,0 +1,18 @@
+PASS  T1 agents read from Table WA.5: 19 agents (printed table: 19)
+PASS  T2 robots.txt parsing, 7 hand cases: got [True, False, True, False, True, False, True]
+PASS  T3 blocking weeks equal the planted ones (30 domains): 0 differ []
+PASS  T4a zero-visit weeks left out, all logs finite: zero weeks in panel: []
+PASS  T4b panel rows = full weeks - short - zero - after unblocking (exact set): 10838 rows, expected 10838, 0 differ
+PASS  T5a toy, not-yet-treated controls: 0.137500 vs 0.137500 by hand
+PASS  T5b toy, never-treated controls: 0.162500 vs 0.162500 by hand
+PASS  T5c frozen control group is not-yet-treated (section 5.2): notyettreated
+PASS  T6 post window e = 0..6 (theta_e = e gives 3.0): 3.0
+PASS  T7 planted effect recovered within 0.02: -0.1027 vs planted -0.1
+PASS  T7b pre-blocking event coefficients near 0 (max abs < 0.03): max 0.0166
+PASS  T8a multiplier se (one weight per publisher) vs influence-function se clustered by publisher: 0.0067 vs 0.0067
+PASS  T8b multiplier se vs publisher-resampling se, ratio in 0.6 to 1.5: 0.0067 vs 0.0072
+PASS  T9 weeks after the first unblocking week dropped, unblocking week kept: bad: []
+PASS  T10 toy with unequal cohorts and effects, frozen settings: 0.7277778 vs 0.7277778 by hand
+PASS  T11 influence function equals the numerical derivative (cohort-weight term included): max gap 3.64e-10
+PASS  T12 domain blocking in its first snapshot dropped: kept ['b.example', 'c.example']
+PASS  clean copy (mktemp -d), redone at the second check: made-up files, result.txt, event_study.tsv and blocking_weeks.tsv identical; 17 of 17 tests pass

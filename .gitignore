@@ -1,0 +1,6 @@
+__pycache__/
+*.pdf
+*.zip
+improved/fake/
+improved/inputs/*.csv
+improved/plant-*/

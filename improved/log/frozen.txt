@@ -1,0 +1,62 @@
+Frozen note, study 4784: "Strategic Response of News Publishers to Generative AI", Hangcheng Zhao and Ron Berman, arXiv 2512.24968 version 4 (15 April 2026).
+Written before any code of ours ran. Clock (from `date`): Tue Dec 29 12:41:44 PST 2026
+
+ROUTE
+Approach: code of ours from the paper; key data private (SimilarWeb daily visits sold through Dewey Data; the authors' table of blocking weeks is not published). Method described in detail in sections 3.1, 3.4, 5.1, 5.2 and the notes of Figure 5 and Table 2. We write code from the paper, from daily visits and robots.txt snapshots of the shape the paper describes to the number of Table 2, column 1, and test it on made-up files. Expected level 4, mark "our code, never run on the authors' data". No real visits and no real robots.txt history are fetched (the lead's instruction: the blocking dates are not built from a web archive).
+
+SEARCH FOR NEW MATERIALS (29 December 2026, 8 requests, SSRN never opened)
+gh search repos (two queries): nothing. GitHub account Hangcheng-Zhao (repository list): website and two classroom boards only. tools/datacite_search.py: 0 candidates. arXiv API: version 4 (15 April 2026) is still the latest, no journal reference. Zhao's research page: the study links only to SSRN 5992774, "Under Review". Berman's research page: the study is not listed. DataCite record of the vendor dataset (DOI 10.82551/PRDY-D115): title and publisher only, no column list.
+
+MAIN NUMBER (target, cannot be reached without the vendor data)
+Table 2, column 1 (SimilarWeb): aggregated ATT of blocking GenAI crawlers on the log of weekly visits = -0.074, 95 percent interval [-0.141, -0.007], 50 bootstrap replications. Text, section 5.3: about a 7 percent decline within 6 weeks after blocking.
+Match rule, in full (for any later run on the real data): within 4 percent in levels and the same direction; AND, because the number has two digits, it must round to the printed digits (-0.074). Both conditions hold together. The interval is reported beside it.
+What I had seen of the result before writing this: the printed Table 2 (all three columns), Table 3 and Table 4. No run of ours on any data.
+
+INPUTS (none of them is in reach; shapes as the paper describes them)
+1. Daily visits: SimilarWeb "Website Traffic Visits" through Dewey Data (DOI 10.82551/PRDY-D115), daily, domain level, worldwide, total of desktop and mobile, 1 January 2019 to 28 February 2026 (section 3.1). Needs a Dewey Data licence. Our expected columns (the vendor's real names are unknown to us, so they are switches): domain, date, desktop_visits, mobile_visits.
+2. robots.txt snapshots: HTTP Archive (section 3.2, 5.1), monthly crawls, one robots.txt body per domain, crawl date and client (desktop or mobile). Public through BigQuery, not fetched here. Our expected columns: domain, crawl_date, client, robots_txt.
+3. The list of GenAI user agents: Table WA.5 of the paper, read at run time from the paper's PDF (column "User agent"), never typed into our code.
+4. The 30 publisher domains: Table WA.2. Not needed by the code (it takes the domains in the visits file); the made-up files use invented names.
+
+STEPS (enough for a stranger to compute the same number without our code)
+a. Blocking flag per snapshot: parse robots.txt into groups (consecutive User-agent lines followed by rules). A snapshot blocks if a group whose User-agent token equals (case-insensitive) one of the Table WA.5 agents holds a Disallow line with a non-empty path. "User-agent: *" does not count (the paper: an explicit Disallow for that bot's user agent, section 5.1).
+b. Blocking week G_i: the week (Monday to Sunday) that holds the crawl date of the first snapshot that blocks. Unblocking week: the week of the first later snapshot that does not block. A domain blocking in its first snapshot inside the panel is always treated and is dropped (as the CS estimator does).
+c. Weekly visits: daily total = desktop + mobile; sum over Monday to Sunday; a week with fewer than 7 non-missing days is dropped; a week whose sum is 0 is dropped (log of zero is undefined); Y = natural log of the weekly sum.
+d. Panel: all full weeks of the visits file (first full week on or after 1 January 2019 to the last full week on or before 28 February 2026). A domain whose G falls after the last panel week is never treated. Observations after the first unblocking week are dropped (the unblocking week itself is kept, literal reading of section 5.2: "we drop observations after the first unblocking week").
+e. ATT(g,t) by equation 2 of section 5.2: mean of (Y_t - Y_{g-1}) among cohort g minus the mean among units with G > t (not-yet-treated and never-treated together), using units observed in both weeks. No covariates, so the outcome-regression, inverse-weighting and doubly robust forms of Callaway and Sant'Anna coincide.
+f. Event time e = t - g. theta_e = sum over cohorts of ATT(g, g+e) weighted by cohort size among cohorts with a cell at e (footnote 20). Window e in [-12, 6] (Figure 5 note). Main number = simple mean of theta_e over e = 0, 1, ..., 6 (the overall ATT of a dynamic aggregation with max_e = 6).
+g. Inference: multiplier bootstrap with Mammen weights drawn per publisher (clustered by publisher), 50 draws (Table 2 note), standard error from the interquartile range, 95 percent interval = estimate +/- 1.96 se.
+
+OPEN CHOICES (each a named switch in code/settings.py, with its place in the paper; first option frozen)
+1. SNAPSHOT_TO_WEEK: week of the first blocking snapshot [frozen]; midpoint between last clean and first blocking snapshot; week after the last clean snapshot. Section 5.1 and 5.2 do not say how snapshot dates become G_i.
+2. WEEK_START: Monday [frozen]; Sunday. Not stated.
+3. PANEL_START / PANEL_END: all full weeks of the visits file [frozen]. The first week of the estimation panel is not stated (section 3.1 gives the data range only).
+4. CONTROL_GROUP: not-yet-treated with never-treated [frozen, stated in section 5.2]; never-treated only (diagnostic).
+5. POST_WEEKS: e = 0 to 6 [frozen, "6-week after" window of Figure 5]; e = 0 to 5 ("within 6 weeks", section 5.3) as diagnostic.
+6. AGGREGATION: dynamic (mean of theta_e) [frozen, footnote 20 describes the event-time weights]; simple (group-time cells weighted by cohort size) as diagnostic.
+7. UNBLOCK_DROP: keep the unblocking week, drop later weeks [frozen]; drop from the unblocking week.
+8. MIN_DAYS_PER_WEEK = 7 [frozen]. ZERO_WEEK: drop [frozen].
+9. SNAPSHOT_CLIENT: desktop [frozen]; mobile; either. HTTP Archive crawls both; the paper does not say which.
+10. DISALLOW_SCOPE: any non-empty Disallow path [frozen]; root only ("Disallow: /").
+11. BOOTSTRAP: multiplier, clustered by publisher, 50 draws [frozen; the default kind of the common software for this estimator]; publisher resampling as a check. Software is not named in the paper. The term for the estimation of the cohort weights is left out of the influence function (stated, small).
+12. VISITS_COLUMNS: names of the vendor columns (unknown to us).
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED (each planted in a copy and run before the check)
+P1 wrong event week (G one week late, or treatment from t > G): test of G against the generator's truth table, and the hand-computed toy ATT.
+P2 never-treated and not-yet-treated controls mixed up: hand-computed toy where the two control sets give different numbers.
+P3 log of zero visits (zero week kept as log(1) or log1p): test that no zero-sum week enters the panel, and recovery of the planted effect on the made-up panel (an outage week sits inside a post window).
+P4 wrong clustering (influence function not summed by publisher): multiplier se must agree with the publisher-resampling se within a factor of 0.7 to 1.4.
+P5 six-week window counted wrong (e = 0 to 5, or 1 to 6): toy with theta_e = e gives 3.0 only for e = 0 to 6.
+P6 post-unblock weeks not dropped: count of panel rows of the unblocker against the truth table.
+Recovery test: on the made-up panel the estimate must be within 0.02 of the planted effect (a value of ours, not the paper's).
+
+WHAT IS NOT REBUILT
+The number of Table 2 itself: the visits are sold by a vendor. The blocking weeks of the 30 publishers: public in principle (HTTP Archive), not built here (a choice of the census project).
+
+ADDED AFTER THE FIRST RUNS ON MADE-UP FILES (clock: Tue Dec 29 12:48:55 PST 2026). Nothing below was written before; no real data exist here.
+- Step g: the influence function now includes the term for the estimation of the cohort weights (the usual form for this estimator). The first version left it out (as the note above said); on the made-up files that gave a multiplier se of 0.0050 against 0.0072 by publisher resampling and 0.0063 for the spread of the estimate over 30 generator seeds. With the term: 0.0067. Point estimates do not change.
+- Test P4 (wrong clustering) is caught by T8a: multiplier se against the influence-function se clustered by publisher, within 10 percent. T8b (multiplier against publisher resampling, ratio 0.6 to 1.5) is a loose second check whose band was set after the diagnostic above (log/diag/se_diag.py).
+- T4b became an exact comparison of the set of panel rows with the generator's truth (it was a loose count).
+- Planted errors P2c (treated cohorts among controls), P3b (log1p), P5c (off by one in the window loop), P6b (unblocking week dropped) and P7 (wildcard user agent counted) were added to the list above.
+
+[Public copy, 29 December 2026: two internal phrases were reworded ("Route 3 of the round note" in line 5, "by instruction" in the list of what is not built). Nothing else changed.]

@@ -1,0 +1,16 @@
+switch	frozen value	other values	place in the paper	why the frozen value
+SNAPSHOT_TO_WEEK	first_block (week of the first robots.txt snapshot with a Disallow for a listed agent)	midpoint; after_last_clean	sections 5.1 and 5.2 (not stated)	the paper defines G_i as the week the publisher first introduces the rule; the first snapshot that shows it is the only dated evidence
+WEEK_START	Monday	Sunday	section 5.2 (weekly visits; not stated)	ISO week
+PANEL_START, PANEL_END	all full weeks of the visits file	any dates	section 3.1 gives 1 Jan 2019 to 28 Feb 2026; first week of the estimation panel not stated	no stated cut; for the post cells only weeks g - 1 and t matter, but the end decides who counts as never treated
+CONTROL_GROUP	notyettreated (never-treated included)	nevertreated	section 5.2	stated
+PRE_WEEKS, POST_FIRST, POST_LAST	12; 0; 6	e = 0..5 ("within 6 weeks")	Figure 5 note (12 weeks before, 6 after); section 5.3	the window of the figure that goes with Table 2
+AGGREGATION	dynamic (mean of theta_e over e = 0..6)	simple	footnote 20; Table 2 note	footnote 20 gives the event-time weights; the software usually reports this overall number with the event study
+COHORT_WEIGHTS	cohort_size	cell_count	footnote 20	cohort share among treated publishers observed at that relative time
+UNBLOCK_DROP	after (keep the unblocking week)	from	section 5.2	literal reading of "drop observations after the first unblocking week"
+MIN_DAYS_PER_WEEK, DROP_ZERO_WEEKS	7; True	fewer days; keep	section 5.2 (log of weekly visits; not stated)	a week sum needs all days; the log of zero is undefined
+SNAPSHOT_CLIENT	desktop	mobile; either	section 3.2 (HTTP Archive; client not stated)	one client gives one series of dated snapshots
+DISALLOW_SCOPE	nonempty	root	section 5.1 (explicit Disallow directive)	any explicit Disallow for the agent, not only the whole site
+BOOTSTRAP, BOOT_DRAWS	multiplier with Mammen weights per publisher, 50 draws	resample publishers	Table 2 and Figure 5 notes (50 bootstrap replications; software not named)	the default kind of inference of the common software for this estimator, clustered by unit
+VISITS_COLUMNS, ROBOTS_COLUMNS	domain, date, desktop_visits, mobile_visits; domain, crawl_date, client, robots_txt	the vendor's real names	section 3.1 and 3.2	the real column names are not known to us
+FIRST_SNAPSHOT_BLOCKS (fixed rule, not a switch)	drop the site	keep it with the week of its first snapshot	section 5.2 (blocking week of each site); not stated	its blocking week is unknown; the estimator needs a week before blocking
+UNBALANCED_PANEL (fixed rule, not a switch)	each cell uses the sites observed in both of its weeks	drop every site with a missing week; weeks as separate cross sections	section 5.2 and footnote 21 (the panel of Table 2 is not balanced); software not named	the literal form of equation 2 for a panel with gaps

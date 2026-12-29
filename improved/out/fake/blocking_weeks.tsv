@@ -1,0 +1,31 @@
+domain	G	U	first_snapshot_week	blocks_at_first_snapshot
+news01.example	2023-09-25		2018-12-31	False
+news02.example	2024-02-26		2018-12-31	False
+news03.example			2018-12-31	False
+news04.example	2024-07-01		2018-12-31	False
+news05.example	2023-09-25		2018-12-31	False
+news06.example	2023-09-25		2018-12-31	False
+news07.example	2024-08-26		2018-12-31	False
+news08.example	2023-11-27		2018-12-31	False
+news09.example	2023-08-28		2018-12-31	False
+news10.example			2018-12-31	False
+news11.example	2023-09-25		2018-12-31	False
+news12.example			2018-12-31	False
+news13.example	2024-09-30	2024-10-28	2018-12-31	False
+news14.example	2024-07-29		2018-12-31	False
+news15.example	2023-07-31	2024-01-01	2018-12-31	False
+news16.example	2023-07-31		2018-12-31	False
+news17.example	2024-04-01		2018-12-31	False
+news18.example	2024-01-01		2018-12-31	False
+news19.example	2024-01-01		2018-12-31	False
+news20.example	2024-07-01		2018-12-31	False
+news21.example	2023-07-31		2018-12-31	False
+news22.example			2018-12-31	False
+news23.example	2024-09-30		2018-12-31	False
+news24.example	2023-08-28		2018-12-31	False
+news25.example	2023-10-30		2018-12-31	False
+news26.example	2024-09-30		2018-12-31	False
+news27.example			2018-12-31	False
+news28.example	2024-01-01		2018-12-31	False
+news29.example	2024-09-30		2018-12-31	False
+news30.example			2018-12-31	False

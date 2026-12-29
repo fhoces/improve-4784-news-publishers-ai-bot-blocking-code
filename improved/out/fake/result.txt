@@ -1,0 +1,9 @@
+GenAI user agents read from Table WA.5: 19
+domains: 30, ever blocking: 24, unblocking later: 2
+weeks with fewer than 7 days dropped: 206
+weeks with zero visits dropped: 1
+always-treated domains dropped: []
+rows dropped after unblocking: 175
+panel rows: 10838, weeks 2019-01-07 to 2026-02-16
+treated publishers: 24, never treated: 6
+ATT (log weekly visits, e = 0..6, dynamic, notyettreated): -0.1027  se 0.0075  95% [-0.1174, -0.0881]  (multiplier, 50 draws)
