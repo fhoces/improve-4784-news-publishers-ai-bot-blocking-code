@@ -5,8 +5,8 @@
 | Study | Strategic Response of News Publishers to Generative AI |
 | Authors | Hangcheng Zhao and Ron Berman, 2026 |
 | Version used | arXiv 2512.24968, version 4 (15 April 2026), https://arxiv.org/abs/2512.24968v4 |
-| Census score before | 3 of 7: method described in detail (weekly visits to 30 news sites from a data vendor, the week each site blocked the bots of generative AI in its robots file, a staggered difference in differences with its equations); no code or data published |
-| Census score after | 4 of 7: code of ours written from the paper, from daily visits and robots.txt snapshots to the number of Table 2, column 1, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (weekly visits to 30 news sites from a data vendor, the week each site blocked the bots of generative AI in its robots file, a staggered difference in differences with its equations); no code or data published |
+| Census score after | 3 of 6: code of ours written from the paper, from daily visits and robots.txt snapshots to the number of Table 2, column 1, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.99 dollars at API list prices: 3.07 for the searches, the code and its checks and 2.92 for the second check and this repository |
